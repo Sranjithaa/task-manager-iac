@@ -88,3 +88,45 @@ Repository: https://github.com/Sranjithaa/task-manager-iac
 ## 11. Conclusion
 
 This project demonstrates how Python can automate the preparation and startup of a web application environment. By checking required files, creating a virtual environment, installing dependencies, preparing application resources, and handling setup failures, the script reduces manual setup work and supports repeatability. Automated tests help verify the application's core functions, while GitHub provides version control and a record of project changes.
+
+## Continuous Integration and Continuous Delivery (CI/CD)
+
+### Overview
+
+The Task Manager application uses GitHub Actions to implement a CI/CD pipeline. The pipeline automates application testing and deployment whenever new code is pushed to the main branch.
+
+### CI/CD Workflow
+
+The pipeline consists of two main jobs:
+
+**1. Build and Test**
+- Checks out the project repository.
+- Sets up the Python environment.
+- Installs the required dependencies.
+- Runs automated tests using pytest.
+- Verifies the functionality of the Task Manager application.
+
+**2. Deploy Task Manager**
+- Runs only when the Build and Test job is successful.
+- Executes the existing Python Infrastructure as Code (IaC) script.
+- Starts the Task Manager application.
+- Verifies that the application is accessible.
+
+### Failure Handling
+
+If an automated test fails, the deployment job is skipped. This prevents an application with failing tests from proceeding to deployment.
+
+### Pipeline Trigger
+
+The workflow is automatically triggered whenever code is pushed to the main branch. It can also be started manually through GitHub Actions.
+
+### Tools Used
+
+- GitHub – Version control and source code repository.
+- GitHub Actions – CI/CD automation.
+- Python – Application and infrastructure automation.
+- Pytest – Automated testing.
+
+### Deployment Environment
+
+The pipeline executes the IaC setup and application deployment on a temporary GitHub Actions runner. It demonstrates automated deployment but does not provide permanent public hosting.
