@@ -74,7 +74,12 @@ def main():
     environment = os.environ.copy()
     environment["TASK_DATA_FILE"] = str(DATA_DIR / "tasks.json")
 
-    # 7. Start the application.
+    # 7. Start the application unless setup-only mode is requested.
+    if "--setup-only" in sys.argv:
+        print("IaC environment setup completed successfully.")
+        print("Application startup will be handled by the CI/CD workflow.")
+        return
+
     print("Starting the Task Manager...")
     print("Open http://127.0.0.1:5000 in your browser.")
     print("Press Ctrl+C in this terminal to stop the application.")
@@ -85,7 +90,6 @@ def main():
         env=environment,
         check=True
     )
-
 
 if __name__ == "__main__":
     try:
